@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: hdb_resale
+        description: One row per resale transaction as published by HDB, every column as text.

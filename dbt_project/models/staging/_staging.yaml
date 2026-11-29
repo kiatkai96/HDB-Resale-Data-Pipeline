@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_hdb_resale
+    description: One row per HDB resale transaction, cleaned and typed.
+    columns:
+      - name: transaction_month
+        description: First day of the month of the transaction.
+        data_tests: [not_null]
+      - name: town
+        description: HDB town, trimmed and uppercased.
+        data_tests: [not_null]
+      - name: flat_type
+        description: Room-count classification.
+        data_tests:
+          - accepted_values:
+              values: ['1 ROOM', '2 ROOM', '3 ROOM', '4 ROOM', '5 ROOM', 'EXECUTIVE', 'MULTI-GENERATION']
+      - name: floor_area_sqm
+        description: Floor area in square metres.
+        data_tests: [not_null]
+      - name: remaining_lease_months
+        description: Remaining lease in months at the time of sale.
+      - name: resale_price
+        description: Resale price in Singapore dollars.
+        data_tests: [not_null]

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: mart_price_per_sqm_by_town_type_year
+    description: Median resale price per sqm by town, flat type and year.
+    columns:
+      - name: town
+        description: HDB town.
+      - name: flat_type
+        description: Room-count classification.
+      - name: transaction_year
+        description: Calendar year of the transactions.
+      - name: median_price_per_sqm
+        description: Median of resale price divided by floor area, in SGD per sqm.
+        data_tests: [not_null]
+      - name: n_transactions
+        description: Number of transactions behind the median.
